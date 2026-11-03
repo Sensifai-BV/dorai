@@ -1,4 +1,10 @@
-# dorai — ROS 2 Mic-Array Speech Pipeline
+# Dorai — Directional and On-demand Robot Audio AI
+
+## Abstract
+
+The **Directional and On-demand Robot Audio AI (DORAI)** project, developed by the Sensifai–Panza Robotics consortium under FORTIS Topic 3.1 (*Spatialized and Adaptive Audio for Robot Communication*), transforms Panza Robotics' **Artaban** autonomous inspection quadruped into an intelligent, context-aware speaker and listener. Building upon Sensifai’s edge AI and cooperative multi-device DSP innovations from the EU-funded HANDiCAMS project alongside Panza Robotics' robotic platform, DORAI orchestrates microphone arrays and multimodal sensing to dynamically pinpoint, isolate, and enhance user speech in noisy industrial and assistive environments. Running on resource-constrained embedded hardware, the system combines real-time multichannel beamforming, Direction-of-Arrival (DoA) estimation, streaming speech recognition, and intent extraction to enable robust, user-targeted communication and translate spoken commands into validated robotic execution plans.
+
+---
 
 `dorai` is a modular 3-stage ROS 2 speech pipeline. It captures audio from an array of microphones, enhances the multi-channel signals in real time (beamforming), transcribes the cleaned speech to text, and turns each spoken command for the **Artaban** robot into a validated JSON plan.
 
