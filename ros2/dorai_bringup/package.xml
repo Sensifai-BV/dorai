@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>dorai_bringup</name>
+  <version>0.1.0</version>
+  <description>
+    Starts the DORAI nodes as one FORTIS participant. solution.launch.py reads the
+    DORAI_* environment variables, maps the /dorai_* topics to the /fortis/dorai/*
+    endpoints and checks them against interfaces.yaml of shared_interfaces.
+  </description>
+  <maintainer email="info@sensifai.com">Sensifai</maintainer>
+  <license>None</license>
+
+  <depend>shared_interfaces</depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>voice_mod</exec_depend>
+  <exec_depend>stt_mod</exec_depend>
+  <exec_depend>intent_mod</exec_depend>
+  <exec_depend>doa_mod</exec_depend>
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

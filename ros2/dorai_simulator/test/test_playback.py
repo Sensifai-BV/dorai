@@ -73,7 +73,7 @@ def test_array_frames_use_the_raw_tap_layout():
     frames = devices.array_frames(x, FS, frame_ms=100.0)
     assert len(frames) == 2
     due, data = frames[1]
-    assert due == pytest.approx(0.2) and list(data[:4]) == [0.1, 16000.0, 4.0, 1.0]
+    assert due == pytest.approx(0.2) and list(data[:4]) == pytest.approx([0.1, 16000.0, 4.0, 1.0])
     assert np.array_equal(data[4:].reshape(-1, 4).T, x[:, 1600:3200])
 
 

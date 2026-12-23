@@ -293,7 +293,7 @@ def test_agc_limits_a_bang_without_stepping():
     x = np.concatenate([_speechy(4.0, 0.02, 1), 0.8 * np.random.default_rng(2).standard_normal(FS // 10),
                         _speechy(4.0, 0.02, 3)])
     y, _ = _agc(x)
-    assert np.abs(y).max() <= 0.99
+    assert np.abs(y).max() <= 0.99 + 1e-6      # float32: numpy 1 compares it as float64
     steps = np.abs(np.diff(y)) - np.abs(np.diff(x)) * 15.0           # never a jump the input did not have
     assert steps.max() < 0.05
 

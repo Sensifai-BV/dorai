@@ -1,0 +1,21 @@
+# DORAI's entry for the pilot's deployment.yaml.
+deployment:
+  name: dorai-pilot
+  version: "2026.12.1"
+
+# The real shared_interfaces repository does not exist yet; the image is built with the
+# stand-in in shared_interfaces/ of this repository. Record its tag and commit here once it does.
+shared_interfaces:
+  version: "stand-in"
+  commit: ""
+
+open_call:
+  dorai:
+    image: fortis/dorai:0.1.0
+    # Toolkits that consume DORAI's endpoints: to be agreed with their owners.
+    integrates_with: []
+
+# Hugging Face repository sensifai/dorai. Record the revision that was downloaded.
+models:
+  repository: sensifai/dorai
+  revision: ""

@@ -1,0 +1,10 @@
+# Dummy action. Goal, result and feedback sections are separated by "---".
+# Goal
+string goal_data
+---
+# Result
+bool success
+string message
+---
+# Feedback
+float32 progress

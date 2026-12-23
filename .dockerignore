@@ -13,6 +13,10 @@ simulator/lab
 ros2/intent_mod/train
 artifacts
 
+# pilot deployment files and host settings: used by compose, not by the image
+deployment
+**/.env
+
 # research tree, offline evaluation and its output: not part of the runtime
 simulator/doa
 simulator/acoustic

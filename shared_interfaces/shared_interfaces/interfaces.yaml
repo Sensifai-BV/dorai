@@ -1,0 +1,197 @@
+schema_version: 1
+topics:
+  # TKX.Y module template topic.
+  /fortis/toolkit/module/TEMPLATE/TOPIC:
+    type: shared_interfaces/msg/Template.msg
+    description: Describe what toolkit and module are publishing on this topic, and what is the purpose of the message.
+    qos:
+      reliability: reliable
+      durability: volatile
+      depth: 10
+
+  ###############
+  #### TK2.1 ####
+  ###############
+
+  # TK2.1
+  /fortis/tk21/video_chunk/image_compressed:
+    type: sensor_msgs/msg/CompressedImage.msg
+    description: TK2.1 ingestion system - video chunk (RGB image)
+    qos:
+      reliability: reliable
+      durability: volatile
+      depth: 10
+
+  ###############
+  #### TK2.2 ####
+  ###############
+
+  # TK2.2 2D anomaly detection
+  /fortis/tk22/anomaly_detection:
+    type: shared_interfaces/msg/AnomalyDetection2D.msg
+    description: TK2.2 anomaly detection result with VQA description
+    qos:
+      reliability: reliable
+      durability: volatile
+      depth: 10
+
+  ###############
+  #### TK2.3 ####
+  ###############
+
+  # TK2.3 robot command
+  /fortis/tk23/robot_command:
+    type: std_msgs/msg/String.msg
+    description: TK2.3 robot command, in JSON format
+    qos:
+      reliability: reliable
+      durability: volatile
+      depth: 10
+
+  # TK2.3 robot to human message
+  /fortis/tk23/robot_to_human_message:
+    type: std_msgs/msg/String.msg
+    description: TK2.3 message for the human, in JSON format
+    qos:
+      reliability: reliable
+      durability: volatile
+      depth: 10
+
+  ###############
+  #### TK3.2 ####
+  ###############
+
+  # TK3.2 robot gateway
+  /fortis/tk32/robot_gateway/robot_status:
+    type: shared_interfaces/msg/RobotStatus.msg
+    description: TK3.2 robot gateway - Robot status (battery, velocity, current task/action, errors, ...)
+    qos:
+      reliability: reliable
+      durability: volatile
+      depth: 10
+
+  ###############
+  #### DORAI ####
+  ###############
+
+  # DORAI (Open Call): spoken commands and talker direction.
+  /fortis/dorai/clean_audio:
+    type: std_msgs/msg/Float32MultiArray.msg
+    description: DORAI enhanced speech, 16 kHz mono. data = [capture_s, sample_rate, channels, seq, samples...]
+    qos:
+      reliability: reliable
+      durability: volatile
+      depth: 10
+
+  /fortis/dorai/partial_transcript:
+    type: std_msgs/msg/String.msg
+    description: DORAI running transcript (Nemotron engine only), plain text
+    qos:
+      reliability: reliable
+      durability: volatile
+      depth: 10
+
+  /fortis/dorai/transcript:
+    type: std_msgs/msg/String.msg
+    description: DORAI final transcript of one utterance, plain text
+    qos:
+      reliability: reliable
+      durability: volatile
+      depth: 10
+
+  /fortis/dorai/stt_status:
+    type: std_msgs/msg/String.msg
+    description: DORAI speech-to-text status every 5 s, in JSON format
+    qos:
+      reliability: reliable
+      durability: volatile
+      depth: 10
+
+  /fortis/dorai/plan:
+    type: std_msgs/msg/String.msg
+    description: DORAI validated robot plan for one spoken command, in JSON format (text, plan.steps, bearing_deg, engine, latency_s, stamp)
+    qos:
+      reliability: reliable
+      durability: volatile
+      depth: 10
+
+  /fortis/dorai/say:
+    type: std_msgs/msg/String.msg
+    description: DORAI question or refusal to be spoken to the talker, plain text
+    qos:
+      reliability: reliable
+      durability: volatile
+      depth: 10
+
+  /fortis/dorai/stop:
+    type: std_msgs/msg/String.msg
+    description: "DORAI spoken stop command, 'stop' or 'estop', published at once and never through the language model"
+    qos:
+      reliability: reliable
+      durability: volatile
+      depth: 10
+
+  /fortis/dorai/intent_status:
+    type: std_msgs/msg/String.msg
+    description: DORAI intent status every 5 s, in JSON format
+    qos:
+      reliability: reliable
+      durability: volatile
+      depth: 10
+
+  /fortis/dorai/doa:
+    type: std_msgs/msg/Float32.msg
+    description: DORAI talker bearing in degrees, 0-360 counter-clockwise from the array +x axis. Published only while somebody speaks; no message means no talker
+    qos:
+      reliability: reliable
+      durability: volatile
+      depth: 10
+
+  /fortis/dorai/doa_state:
+    type: std_msgs/msg/Float32MultiArray.msg
+    description: DORAI bearing with its quality. data = [elapsed_s, azimuth_deg, sharpness, consistent_frac, speech_flag, seq]
+    qos:
+      reliability: reliable
+      durability: volatile
+      depth: 10
+
+services:
+  # TKX.Y module template service.
+  /fortis/toolkit/module/TEMPLATE/SERVICE:
+    type: shared_interfaces/srv/Template.srv
+    description: Describe what toolkit and module provide this service, and what is its purpose.
+    qos:
+      reliability: reliable
+      durability: volatile
+      depth: 10
+
+actions:
+  # qos keys map to the rclpy ActionClient/ActionServer profile arguments (goal_service_qos_profile,
+  # result_service_qos_profile, cancel_service_qos_profile, feedback_*_qos_profile, status_*_qos_profile).
+  # Values below are the rclpy defaults, listed explicitly so both sides agree.
+
+  # TKX.Y module template action.
+  /fortis/toolkit/module/TEMPLATE/ACTION:
+    type: shared_interfaces/action/Template.action
+    description: Describe what toolkit and module provide this action server, and what is its purpose.
+    qos:
+      goal_service:
+        reliability: reliable
+        durability: volatile
+        depth: 10
+      result_service:
+        reliability: reliable
+        durability: volatile
+        depth: 10
+      cancel_service:
+        reliability: reliable
+        durability: volatile
+        depth: 10
+      feedback:
+        reliability: reliable
+        durability: volatile
+        depth: 10
+      status:
+        reliability: reliable
+        durability: transient_local
+        depth: 1

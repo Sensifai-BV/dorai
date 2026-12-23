@@ -8,6 +8,8 @@ __pycache__
 dorai_*
 !ros2/dorai_simulator/
 !ros2/dorai_simulator/**
+!ros2/dorai_bringup/
+!ros2/dorai_bringup/**
 !ros2/voice_mod/dorai_beamformer.ort
 !simulator/lab/dorai_ort_helper.py
 sherpa-onnx-nemotron-speech-streaming-en-0.6b-1120ms-int8-2026-04-25-dorai-mc-ref
@@ -21,3 +23,6 @@ __pycache__/
 # internal project documents, kept out of the open repository
 docs/design/
 docs/*.docx
+
+# host-specific deployment settings
+.env

@@ -49,26 +49,18 @@ See `ros2/doa_mod`.
 
 ---
 
-## Repository layout
+## FORTIS pilot deployment
 
-| Folder | What |
-|---|---|
-| `ros2/` | the ROS 2 packages: `voice_mod`, `stt_mod`, `intent_mod`, `doa_mod`, and `dorai_simulator` (virtual microphones) |
-| `simulator/acoustic/` | the virtual acoustic lab: the Artaban robot's microphones in pyroomacoustics rooms, generated speech and noise, see [its README](simulator/acoustic/README.md) |
-| `simulator/doa/` | the DoA research tree (`doa_core.py` is vendored from here into `ros2/doa_mod`) |
-| `simulator/lab/` | the earlier MATLAB simulator |
-| `config/` | the robot, arrays, rooms, scenarios, the command library, see [config/README.md](config/README.md) |
-| `evaluation/`, `experiments/` | metrics and benchmark runs (simulated scenes, the LOCATA corpus), see [experiments/README.md](experiments/README.md) |
-| `tests/` | hardware and Pi end-to-end scripts |
-| `requirements.txt` | Python dependencies (`pip install -r requirements.txt`) |
-
-The pipeline can be run without microphones: a rendered scene is played by
-`ros2 run dorai_simulator virtual_mic`, `voice_mod` reads it with `-p source:=topic`, and
-`/dorai_sim/truth` says what was really spoken and from where.
+In the pilot, DORAI runs as one container, `fortis/dorai:<version>`, on ROS 2 Humble, with its
+topics under `/fortis/dorai/`. Build, configuration and checks are in
+[deployment/README.md](deployment/README.md). The rest of this README is about development, where
+the nodes run one by one with the `/dorai_*` topic names; the root `docker-compose.yml` does the same.
 
 ---
 
 ## Prerequisites
+
+For a native installation (the Docker image brings its own ROS 2 Humble):
 
 * **Operating System**: Ubuntu 24.04 LTS (Noble) / Ubuntu Server 24.04
 * **ROS 2 Distribution**: Jazzy Jalisco (`ros-jazzy-ros-base` or `ros-jazzy-desktop`)

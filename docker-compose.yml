@@ -1,4 +1,6 @@
-# dorai pipeline — ROS 2 nodes from one image.
+# dorai pipeline — ROS 2 nodes from one image. DEVELOPMENT: builds from this source tree,
+# one node per service, /dorai_* topic names. The FORTIS pilot runs the versioned image
+# from deployment/docker-compose.yml instead.
 #
 #   voice  : mic-array capture + beamformer  -> /dorai_clean_audio
 #   stt    : subscribes to clean audio       -> /dorai_transcript
@@ -90,7 +92,7 @@ services:
     # No model is inside the image. Download them once on the host into ${HOME}/dorai/models
     # (bash ros2/stt_mod/scripts/download_models.sh, from huggingface.co/sensifai/dorai); mounted here:
     volumes:
-      - ${HOME}/dorai/models:/root/.cache/dorai/models:ro
+      - ${HOME}/dorai/models:/srv/models:ro
     command: >
       ros2 launch stt_mod stt.launch.py
       latency_ms:=1120

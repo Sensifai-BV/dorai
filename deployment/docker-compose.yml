@@ -1,0 +1,32 @@
+name: dorai-pilot
+
+# DORAI as one FORTIS participant (Open Call project, abbreviation DORAI).
+# Copy the `dorai` service into the pilot's docker-compose.yml. CPU only: no `runtime: nvidia`.
+
+services:
+
+  dorai:
+    image: fortis/dorai:${DORAI_VERSION}
+
+    # ROS 2/DDS integration uses the host network.
+    network_mode: host
+
+    env_file:
+      - .env
+
+    # Microphones: every ALSA card of the host.
+    devices:
+      - /dev/snd:/dev/snd
+    group_add:
+      - audio
+
+    volumes:
+      - ${DORAI_MODEL_PATH}:/srv/models:ro
+
+    restart: unless-stopped
+
+    command:
+      - ros2
+      - launch
+      - dorai_bringup
+      - solution.launch.py

@@ -1,0 +1,5 @@
+# Dummy service. Request fields above the "---", response fields below it.
+string request_data
+---
+bool success
+string message
